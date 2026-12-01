@@ -42,12 +42,8 @@
   /* barra do topo */
   header.pbar{position:sticky;top:0;z-index:30 !important;background:rgba(5,8,15,.72);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
   .pbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-  .plogo{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;white-space:nowrap}
-  .plogo img{width:34px;height:34px;border-radius:10px;display:block;box-shadow:0 6px 18px -8px var(--glow)}
-  .plogo .pl-t{display:flex;flex-direction:column;line-height:1.15}
-  .plogo b{font-size:15px;font-weight:700;letter-spacing:-.01em}
-  .plogo small{font-size:11.5px;color:var(--muted);font-weight:500}
-  .plogo:hover b{color:#fff}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{height:34px;width:auto;display:block}
   .btag{font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(244,190,79,.28);padding:3px 9px;border-radius:999px;white-space:nowrap}
   .switch{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
   .bsw{appearance:none;border:1px solid transparent;background:transparent;border-radius:10px;padding:8px 13px;cursor:pointer;display:flex;align-items:center;gap:8px;opacity:.55;transition:opacity .15s,background .15s,border-color .15s}
@@ -268,17 +264,17 @@
     .sec{flex-wrap:wrap}
     .switch{margin-left:0}
     .phead{padding-block:40px 4px}
-    .plogo small{display:none}
+    .brand .btag{display:none}
   }
 </style>
 </head>
 <body>
 <header class="pbar">
   <div class="wrap">
-    <a class="plogo" href="https://mundo-marketing.marketingunicpo.workers.dev/" title="Voltar ao portal Mundo Marketing">
-      <img src="icone-mundo-marketing.png" alt="" width="34" height="34" />
-      <span class="pl-t"><b>Mundo Marketing</b><small>Ranking de Posts</small></span>
-    </a>
+    <div class="brand">
+      <img class="logo" id="hdrLogo" src="logo-unicpo.png" alt="UniCPO" />
+      <span class="btag" id="hdrTag" hidden></span>
+    </div>
     <div class="switch" id="brandSwitch"></div>
   </div>
 </header>
@@ -1081,7 +1077,9 @@ document.getElementById("mSave").onclick = async ()=>{
 /* ---------- marca (UniCPO / FAINTER) ---------- */
 function renderBrand(){
   const b = BRANDS[brand];
+  const h = document.getElementById("hdrLogo"); h.src = b.logo; h.alt = b.name;
   const f = document.getElementById("ftLogo"); f.src = b.logo; f.alt = b.name;
+  const t = document.getElementById("hdrTag"); t.hidden = !b.tag; t.textContent = b.tag||"";
   document.getElementById("brandSwitch").innerHTML = Object.keys(BRANDS).map(k=>
     `<button class="bsw ${k===brand?'active':''}" data-b="${k}" title="${BRANDS[k].name}"><img src="${BRANDS[k].logo}" alt="${BRANDS[k].name}" />${BRANDS[k].tag?`<span class="btag">${BRANDS[k].tag}</span>`:""}</button>`).join("");
   document.querySelectorAll(".bsw").forEach(btn=>btn.onclick = ()=>setBrand(btn.dataset.b));
