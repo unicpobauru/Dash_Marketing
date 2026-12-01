@@ -42,8 +42,12 @@
   /* barra do topo */
   header.pbar{position:sticky;top:0;z-index:30 !important;background:rgba(5,8,15,.72);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
   .pbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand .logo{height:34px;width:auto;display:block}
+  .plogo{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .plogo img{width:34px;height:34px;border-radius:10px;display:block;box-shadow:0 6px 18px -8px var(--glow)}
+  .plogo .pl-t{display:flex;flex-direction:column;line-height:1.15}
+  .plogo b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .plogo small{font-size:11.5px;color:var(--muted);font-weight:500}
+  .plogo:hover b{color:#fff}
   .btag{font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(244,190,79,.28);padding:3px 9px;border-radius:999px;white-space:nowrap}
   .switch{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
   .bsw{appearance:none;border:1px solid transparent;background:transparent;border-radius:10px;padding:8px 13px;cursor:pointer;display:flex;align-items:center;gap:8px;opacity:.55;transition:opacity .15s,background .15s,border-color .15s}
@@ -53,15 +57,16 @@
   .bsw .btag{font-size:9.5px;padding:2px 7px}
 
   /* abertura da página */
-  .phead{padding-block:52px 6px}
-  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
-  .phead h1{font-weight:700;font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.035em;margin:10px 0 12px;
+  .phead{padding-block:64px 6px;text-align:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(138,203,190,.16),0 0 12px rgba(138,203,190,.6)}
+  .phead h1{font-weight:700;font-size:clamp(40px,7.2vw,78px);line-height:1.02;letter-spacing:-.04em;margin:20px auto 16px;text-wrap:balance;
     background:linear-gradient(180deg,#fff 30%,#9aa7bd);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{color:var(--muted);font-size:16.5px;max-width:62ch;margin:0}
+  .lead{color:var(--muted);font-size:17px;max-width:58ch;margin:0 auto}
 
   /* meses = chips */
-  .tabsbar{margin-top:26px}
-  #tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tabsbar{margin-top:30px}
+  #tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
   .tab{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
   .tab:hover{border-color:var(--line-2);color:var(--ink)}
   .tab.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 18px -4px var(--glow)}
@@ -69,7 +74,7 @@
   .tab .del:hover{opacity:1;color:var(--bad)}
   .tab.active .del:hover{color:#fff}
   .tab.add{border-style:dashed;border-color:var(--line-2);color:var(--accent-2)}
-  .tab.pub{margin-left:auto;color:var(--amber);border-color:rgba(244,190,79,.28);background:var(--amber-soft);font-size:12.5px}
+  .tab.pub{color:var(--amber);border-color:rgba(244,190,79,.28);background:var(--amber-soft);font-size:12.5px}
   .tab.pub.on{color:var(--ok);border-color:rgba(138,203,190,.35);background:rgba(138,203,190,.1)}
   .tab.exp{font-size:12.5px}
   .lpill{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(244,190,79,.28);padding:1px 6px;border-radius:999px}
@@ -262,25 +267,24 @@
     .detail .grid{grid-template-columns:1fr}
     .sec{flex-wrap:wrap}
     .switch{margin-left:0}
-    .tab.pub{margin-left:0}
-    .phead{padding-block:36px 4px}
-    .brand .btag{display:none}
+    .phead{padding-block:40px 4px}
+    .plogo small{display:none}
   }
 </style>
 </head>
 <body>
 <header class="pbar">
   <div class="wrap">
-    <div class="brand">
-      <img class="logo" id="hdrLogo" src="logo-unicpo.png" alt="UniCPO" />
-      <span class="btag" id="hdrTag" hidden></span>
-    </div>
+    <a class="plogo" href="https://mundo-marketing.marketingunicpo.workers.dev/" title="Voltar ao portal Mundo Marketing">
+      <img src="icone-mundo-marketing.png" alt="" width="34" height="34" />
+      <span class="pl-t"><b>Mundo Marketing</b><small>Ranking de Posts</small></span>
+    </a>
     <div class="switch" id="brandSwitch"></div>
   </div>
 </header>
 
 <section class="phead wrap">
-  <div class="eyebrow" id="eyebrow">Ranking de posts</div>
+  <div class="eyebrow"><i class="dot"></i><span id="ebText">Ranking de posts</span></div>
   <h1>Ranking de Posts</h1>
   <p class="lead">Os posts que mais geraram seguidores e engajamento, mês a mês — nota de 0 a 100, sem depender de tráfego pago.</p>
   <div class="tabsbar"><div id="tabs"></div></div>
@@ -572,7 +576,7 @@ function renderTabs(){
   const keys = monthKeys();
   if(active && !store.months[active]) active = null;
   if(!active) active = keys[0] || null;
-  const eb = document.getElementById("eyebrow");
+  const eb = document.getElementById("ebText");
   if(eb) eb.textContent = "Ranking de posts · " + BRANDS[brand].name + (active && store.months[active] ? " · " + store.months[active].label : "");
   const el = document.getElementById("tabs");
   el.innerHTML = "";
@@ -1077,9 +1081,7 @@ document.getElementById("mSave").onclick = async ()=>{
 /* ---------- marca (UniCPO / FAINTER) ---------- */
 function renderBrand(){
   const b = BRANDS[brand];
-  const h = document.getElementById("hdrLogo"); h.src = b.logo; h.alt = b.name;
   const f = document.getElementById("ftLogo"); f.src = b.logo; f.alt = b.name;
-  const t = document.getElementById("hdrTag"); t.hidden = !b.tag; t.textContent = b.tag||"";
   document.getElementById("brandSwitch").innerHTML = Object.keys(BRANDS).map(k=>
     `<button class="bsw ${k===brand?'active':''}" data-b="${k}" title="${BRANDS[k].name}"><img src="${BRANDS[k].logo}" alt="${BRANDS[k].name}" />${BRANDS[k].tag?`<span class="btag">${BRANDS[k].tag}</span>`:""}</button>`).join("");
   document.querySelectorAll(".bsw").forEach(btn=>btn.onclick = ()=>setBrand(btn.dataset.b));
