@@ -98,9 +98,6 @@
   .kpi .lbl small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim)}
   .kpi .val{font-weight:700;font-size:30px;letter-spacing:-.02em;margin-top:6px;color:var(--ink);font-variant-numeric:tabular-nums}
   .kpi.k1{--c:#34AED6} .kpi.k2{--c:#F4BE4F} .kpi.k3{--c:#8ACBBD} .kpi.k4{--c:#7C9CFF}
-  .dlt{font-size:12px;font-weight:600;margin-top:6px}
-  .dlt span{font-weight:500;color:var(--muted)}
-  .dlt.dpos{color:var(--ok)} .dlt.dneg{color:var(--bad)}
 
   /* pódio */
   .podlist{display:grid;gap:18px}
@@ -704,19 +701,14 @@ function renderView(){
     v: ps.reduce((a,p)=>a+(p.views||0),0),
     e: ps.reduce((a,p)=>a+p.like+p.comentario+p.repost+p.envio+p.salvamento,0)
   });
-  const T = tot(m.posts), P = prev ? tot(prev.posts) : null;
-  const delta = (c,p) => {
-    if(!P || !p) return "";
-    const d = (c-p)/p*100, up = d>=0;
-    return `<div class="dlt ${up?"dpos":"dneg"}">${up?"▲":"▼"} ${fN(Math.abs(d),1)}% <span>vs ${esc(prev.label.split(" ")[0])}</span></div>`;
-  };
+  const T = tot(m.posts);
 
   view.innerHTML = `
     <div class="cards">
-      <div class="card kpi k1"><div class="lbl">Posts no mês</div><div class="val">${fmt(T.n)}</div>${delta(T.n,P&&P.n)}</div>
-      <div class="card kpi k2"><div class="lbl">Seguidores gerados</div><div class="val">${fmt(T.f)}</div>${delta(T.f,P&&P.f)}</div>
-      <div class="card kpi k3"><div class="lbl">Interações</div><div class="val">${fmt(T.e)}</div>${delta(T.e,P&&P.e)}</div>
-      <div class="card kpi k4"><div class="lbl">Visualizações <small>(inclui pago)</small></div><div class="val">${fmt(T.v)}</div>${delta(T.v,P&&P.v)}</div>
+      <div class="card kpi k1"><div class="lbl">Posts no mês</div><div class="val">${fmt(T.n)}</div></div>
+      <div class="card kpi k2"><div class="lbl">Seguidores gerados</div><div class="val">${fmt(T.f)}</div></div>
+      <div class="card kpi k3"><div class="lbl">Interações</div><div class="val">${fmt(T.e)}</div></div>
+      <div class="card kpi k4"><div class="lbl">Visualizações <small>(inclui pago)</small></div><div class="val">${fmt(T.v)}</div></div>
     </div>
 
     <div class="sec"><h2>🏆 Top 3 do mês</h2><span class="sub">Os 3 vídeos com maior nota, com a análise de cada um</span></div>
