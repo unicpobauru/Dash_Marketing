@@ -263,6 +263,23 @@
     .phead{padding-block:40px 4px}
     .brand .btag{display:none}
   }
+  .kpi .val small{font-size:12px;color:var(--dim);font-weight:500;letter-spacing:0;margin-left:8px}
+  .catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .catcard{overflow:hidden;--c:var(--accent-2)}
+  .catcard::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--c),transparent 80%)}
+  .cath{display:flex;align-items:center;gap:9px;padding:16px 18px;font-weight:700;font-size:15.5px;letter-spacing:-.01em;background:color-mix(in srgb,var(--c) 9%,transparent)}
+  .catrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+  .cmedal{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#0a0f18;background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 70%,#fff),var(--mc));box-shadow:0 5px 14px -5px color-mix(in srgb,var(--mc) 70%,transparent)}
+  .cname{min-width:0;font-size:13.5px;line-height:1.35;font-weight:500}
+  .cname .cn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);text-decoration:none}
+  .cname a.cn:hover{color:var(--accent-2)}
+  .cname small{display:block;color:var(--dim);font-size:11.5px;font-weight:500;margin-top:3px}
+  .cval{text-align:right;font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .cval small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-top:2px}
+  .catempty{padding:18px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+  .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sublab{display:block;font-size:11.5px;font-weight:500;color:var(--dim);margin-bottom:4px}
+  @media(max-width:900px){ .catgrid{grid-template-columns:1fr} .row3{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -328,6 +345,14 @@
     <div class="field">
       <label>Ou cole os dados (opcional — colunas separadas por TAB, vírgula ou 2+ espaços; a última coluna pode ser o link)</label>
       <textarea class="txt" id="mPaste" rows="3" style="resize:vertical" placeholder="Nome do vídeo   Like   Comentário   Repost   Envio   Salvamento   Visualizações   Seguidores"></textarea>
+    </div>
+    <div class="field">
+      <label>Números gerais do mês (opcional — do Instagram)</label>
+      <div class="row3">
+        <div><span class="sublab">Seguidores líquidos</span><input class="txt" id="mSeg" inputmode="numeric" placeholder="+6.034" /></div>
+        <div><span class="sublab">Visualizações</span><input class="txt" id="mViews" inputmode="numeric" placeholder="5.204.517" /></div>
+        <div><span class="sublab">Contas alcançadas</span><input class="txt" id="mReach" inputmode="numeric" placeholder="1.505.320" /></div>
+      </div>
     </div>
     <div class="msg" id="mMsg"></div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
@@ -702,17 +727,29 @@ function renderView(){
     e: ps.reduce((a,p)=>a+p.like+p.comentario+p.repost+p.envio+p.salvamento,0)
   });
   const T = tot(m.posts);
+  const R = m.resumo || {};
+  const hasNum = v => v !== null && v !== undefined && v !== "" && !isNaN(v);
+  const kSeg = hasNum(R.seguidoresLiquidos)
+    ? {l:"Seguidores líquidos", v:(R.seguidoresLiquidos>0?"+":"")+fmt(R.seguidoresLiquidos)}
+    : {l:"Seguidores gerados", v:fmt(T.f)};
+  const kViews = hasNum(R.visualizacoes) ? fmt(R.visualizacoes) : fmt(T.v);
+  const kReach = hasNum(R.contasAlcancadas)
+    ? `<div class="val">${fmt(R.contasAlcancadas)}</div>`
+    : `<div class="val">—<small>sem dado do mês</small></div>`;
 
   view.innerHTML = `
     <div class="cards">
       <div class="card kpi k1"><div class="lbl">Posts no mês</div><div class="val">${fmt(T.n)}</div></div>
-      <div class="card kpi k2"><div class="lbl">Seguidores gerados</div><div class="val">${fmt(T.f)}</div></div>
-      <div class="card kpi k3"><div class="lbl">Interações</div><div class="val">${fmt(T.e)}</div></div>
-      <div class="card kpi k4"><div class="lbl">Visualizações <small>(inclui pago)</small></div><div class="val">${fmt(T.v)}</div></div>
+      <div class="card kpi k2"><div class="lbl">${kSeg.l}</div><div class="val">${kSeg.v}</div></div>
+      <div class="card kpi k3"><div class="lbl">Contas alcançadas</div>${kReach}</div>
+      <div class="card kpi k4"><div class="lbl">Visualizações <small>(inclui pago)</small></div><div class="val">${kViews}</div></div>
     </div>
 
     <div class="sec"><h2>🏆 Top 3 do mês</h2><span class="sub">Os 3 vídeos com maior nota, com a análise de cada um</span></div>
     <div class="podlist" id="podium"></div>
+
+    <div class="sec"><h2>📌 Top 3 por categoria</h2><span class="sub">Quem mais trouxe seguidores, visualizações e curtidas</span></div>
+    <div class="catgrid" id="catTop"></div>
 
     <div class="sec"><h2>📊 Gráficos</h2><span class="sub">Passe o mouse sobre as barras para ver os detalhes</span></div>
     <div class="charts">
@@ -738,6 +775,7 @@ function renderView(){
     </div>`;
 
   renderPodium();
+  renderCatTop();
   renderTable();
   buildCharts();
 
@@ -833,6 +871,30 @@ function renderPodium(){
     const nu = prompt("Cole o novo link do vídeo:", getLink(key,v,top[i].p));
     if(nu!==null){ setLink(key,v,nu.trim()); renderPodium(); }
   });
+}
+
+/* ---------- Top 3 por categoria ---------- */
+function renderCatTop(){
+  const {key,data} = curView;
+  const CATS = [
+    {t:"seguidores",    ic:"👥", c:"#F4BE4F", get:o=>o.folAbs, u:["seguidor","seguidores"]},
+    {t:"visualizações", ic:"👀", c:"#7C9CFF", get:o=>o.views,  u:["view","views"]},
+    {t:"curtidas",      ic:"❤️", c:"#F2757A", get:o=>o.like,   u:["curtida","curtidas"]}
+  ];
+  const medal = ["#F4BE4F","#A9B6C9","#D39A63"];
+  document.getElementById("catTop").innerHTML = CATS.map(cat=>{
+    const top = [...data].filter(o=>cat.get(o)>0).sort((a,b)=>cat.get(b)-cat.get(a) || b.score-a.score).slice(0,3);
+    const rows = top.length ? top.map((o,i)=>{
+      const url = getLink(key,o.p.video,o.p), nm = esc(o.p.video);
+      const name = url ? `<a class="cn" href="${esc(url)}" target="_blank" rel="noopener">${nm}</a>` : `<span class="cn">${nm}</span>`;
+      return `<div class="catrow">
+        <span class="cmedal" style="--mc:${medal[i]}">${i+1}º</span>
+        <div class="cname">${name}<small>${ord(o.rank)} no ranking geral</small></div>
+        <div class="cval">${fmt(cat.get(o))}<small>${cat.u[cat.get(o)===1?0:1]}</small></div>
+      </div>`;
+    }).join("") : `<div class="catempty">Nenhum vídeo teve ${cat.u[1]} neste mês.</div>`;
+    return `<div class="card catcard" style="--c:${cat.c}"><div class="cath"><span>${cat.ic}</span>Mais ${cat.t}</div>${rows}</div>`;
+  }).join("");
 }
 
 /* ---------- gráficos (Chart.js) ---------- */
@@ -1011,6 +1073,10 @@ function openModal(key){
   }
   document.getElementById("mFile").value = "";
   document.getElementById("mPaste").value = "";
+  const R0 = (key && store.months[key] && store.months[key].resumo) || {};
+  document.getElementById("mSeg").value = R0.seguidoresLiquidos ?? "";
+  document.getElementById("mViews").value = R0.visualizacoes ?? "";
+  document.getElementById("mReach").value = R0.contasAlcancadas ?? "";
   msg("");
   modal.classList.add("open");
 }
@@ -1028,6 +1094,10 @@ document.getElementById("mSave").onclick = async ()=>{
   const file = document.getElementById("mFile").files[0];
   const paste = document.getElementById("mPaste").value.trim();
 
+  const loose = v => { v = String(v||"").trim(); if(!v) return null; const n = parseInt(v.replace(/\D/g,""),10); return isNaN(n) ? null : (/^-/.test(v) ? -n : n); };
+  const resumo = { seguidoresLiquidos: loose(document.getElementById("mSeg").value), visualizacoes: loose(document.getElementById("mViews").value), contasAlcancadas: loose(document.getElementById("mReach").value) };
+  const hasR = Object.values(resumo).some(v => v !== null);
+  const prevMonth = store.months[key];
   let posts = [];
   try{
     if(file){
@@ -1035,6 +1105,8 @@ document.getElementById("mSave").onclick = async ()=>{
       posts = await parsePDF(file);
     } else if(paste){
       posts = parseLines(paste.split(/\r?\n/));
+    } else if(prevMonth && hasR){
+      posts = prevMonth.posts;                       // só atualiza os números gerais
     } else {
       msg("Envie um PDF ou cole os dados.","err"); return;
     }
@@ -1044,7 +1116,9 @@ document.getElementById("mSave").onclick = async ()=>{
   }
   if(!posts.length){ msg("Nenhuma linha de post reconhecida. Verifique o arquivo ou cole os dados manualmente.","err"); return; }
 
-  const bAt = brand, month = { label, createdAt: Date.now(), posts };
+  const bAt = brand, month = { label, createdAt: (prevMonth && prevMonth.createdAt) || Date.now(), posts };
+  if(hasR){ Object.keys(resumo).forEach(k=>{ if(resumo[k]===null) delete resumo[k]; }); month.resumo = resumo; }
+  else if(prevMonth && prevMonth.resumo){ month.resumo = prevMonth.resumo; }
   data.brands[bAt].months[key] = month; save();
   active = key; localStorage.setItem(activeKeyFor(bAt),key);
   renderTabs();
