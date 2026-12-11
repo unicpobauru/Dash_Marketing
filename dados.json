@@ -1917,7 +1917,12 @@
        "seguidores": 3,
        "link": "https://www.instagram.com/p/Df7CGVgMbfn/"
       }
-     ]
+     ],
+     "resumo": {
+      "seguidoresLiquidos": 555,
+      "visualizacoes": 516823,
+      "contasAlcancadas": 123477
+     }
     }
    }
   },
